@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "sigilus-security"
+version = "1.0.0"
+authors = [
+  { name="Seuriin", email="seurii@gmail.com" },
+]
+description = "A simple, multi-stage, WebAssembly-based security framework to protect web APIs from automated threats."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = [
+    "flask",
+    "quart",
+    "pycryptodome",
+    "python-dotenv",
+    "redis",
+    "importlib-resources; python_version < '3.9'",
+]
+[tool.setuptools]
+packages = ["Sigilus"]
+
+[tool.setuptools.package-data]
+"Sigilus.frontend.js" = ["*"]
+"Sigilus.frontend.wasm" = ["*"]
